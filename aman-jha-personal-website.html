@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Aman Jha — AI Product Manager building trusted AI products and turning complex operational problems into measurable outcomes.">
+<title>Aman Jha — AI Product Manager</title>
+<style>
+:root{
+  --paper:#f5f3ee;--ink:#171715;--muted:#77756f;--line:#d8d5cd;
+  --accent:#d6ef3f;--white:#fffefa;--serif:Georgia,"Times New Roman",serif;
+  --sans:Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(1440px,100% - 72px);margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-size:14px;letter-spacing:.16em;font-weight:700}
+.brand span{font-weight:400;color:var(--muted)}
+nav{display:flex;gap:30px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+nav a{transition:opacity .2s}nav a:hover{opacity:.5}
+.menu{display:none;background:none;border:0;font-size:22px}
+.hero{padding:95px 0 76px;display:grid;grid-template-columns:1.3fr .7fr;gap:50px;align-items:end}
+.kicker,.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.kicker{display:flex;align-items:center;gap:12px}.kicker:before{content:"";width:26px;height:1px;background:var(--ink)}
+h1{font-size:clamp(64px,10vw,150px);line-height:.82;letter-spacing:-.085em;font-weight:500;margin:35px 0 28px}
+h1 em{font-family:var(--serif);font-weight:400;letter-spacing:-.09em}
+.hero-sub{font-size:clamp(16px,2vw,22px);line-height:1.45;max-width:600px;letter-spacing:-.025em}
+.hero-right{padding-bottom:8px;max-width:350px;justify-self:end}
+.hero-right p{font-size:13px;line-height:1.8;color:#55534d}
+.pill{display:inline-flex;align-items:center;gap:9px;background:var(--accent);padding:12px 16px;border-radius:100px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-top:15px}
+.pill:after{content:"↗";font-size:15px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-bottom:110px}
+.metric{padding:24px 18px 25px 0;border-right:1px solid var(--line)}
+.metric:not(:first-child){padding-left:25px}.metric:last-child{border:0}
+.metric strong{display:block;font-size:clamp(28px,4vw,48px);font-weight:500;letter-spacing:-.07em}
+.metric span{display:block;margin-top:8px;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+section{padding:0 0 110px;scroll-margin-top:35px}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:16px;margin-bottom:35px}
+.section-head h2{font-size:clamp(32px,5vw,58px);letter-spacing:-.065em;font-weight:500;margin:0}
+.section-head span{font-size:10px;letter-spacing:.16em;color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:9vw}
+.about-lead{font-family:var(--serif);font-size:clamp(27px,3.2vw,43px);line-height:1.2;letter-spacing:-.04em;margin:0}
+.about-copy{font-size:14px;line-height:1.9;color:#55534d;max-width:560px}
+.about-copy p{margin:0 0 18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:25px}
+.tag{border:1px solid var(--line);padding:9px 12px;border-radius:30px;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.project{background:var(--white);min-height:320px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.project:nth-child(2),.project:nth-child(3){background:#e9e7df}
+.project-top{display:flex;justify-content:space-between;align-items:center}
+.project-no{font-size:10px;letter-spacing:.14em;color:var(--muted)}
+.project-mark{width:36px;height:36px;border:1px solid #c8c5bc;border-radius:50%;display:grid;place-items:center;font-size:17px}
+.project h3{font-size:clamp(27px,3.2vw,43px);font-weight:500;letter-spacing:-.065em;margin:35px 0 10px}
+.project p{font-size:13px;line-height:1.7;color:#5d5a54;max-width:470px;margin:0}
+.project-foot{display:flex;justify-content:space-between;align-items:center;margin-top:35px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.project-foot b{color:var(--ink);font-weight:400}
+.project.feature{grid-column:span 2;min-height:250px;background:var(--ink);color:var(--paper);display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end}
+.project.feature p,.project.feature .project-no,.project.feature .project-foot{color:#b8b5ac}
+.project.feature .project-mark{border-color:#5b5a54}
+.experience-list{border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:1fr 2fr;gap:35px;padding:25px 0;border-bottom:1px solid var(--line)}
+.job-meta{font-size:11px;line-height:1.8;color:var(--muted)}
+.job-meta strong{display:block;font-size:15px;color:var(--ink);font-weight:500}
+.job-body h3{font-size:20px;letter-spacing:-.04em;font-weight:500;margin:0 0 10px}
+.job-body p{font-size:13px;line-height:1.8;color:#5d5a54;margin:0;max-width:690px}
+.job-body ul{padding-left:17px;margin:10px 0 0;color:#5d5a54;font-size:13px;line-height:1.8}
+.education-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.edu{border:1px solid var(--line);padding:25px;min-height:150px}
+.edu .eyebrow{margin-bottom:28px}.edu h3{font-size:20px;letter-spacing:-.04em;font-weight:500;margin:0 0 8px}.edu p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}
+.credentials{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:50px}
+.credentials h3{font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:400;margin:0 0 20px}
+.credentials ul{list-style:none;padding:0;margin:0}
+.credentials li{font-size:13px;line-height:1.7;padding:10px 0;border-bottom:1px solid var(--line)}
+.contact{background:var(--accent);padding:70px 0 55px}
+.contact-inner{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+.contact h2{font-size:clamp(50px,9vw,115px);line-height:.88;letter-spacing:-.085em;font-weight:500;margin:22px 0 25px}
+.contact p{font-size:13px;line-height:1.7;max-width:400px}
+.contact-links{display:flex;flex-direction:column;gap:12px;text-align:right;font-size:12px}
+.contact-links a{text-decoration:underline;text-underline-offset:4px}
+footer{background:var(--accent);padding:22px 0;border-top:1px solid rgba(0,0,0,.2);display:flex;justify-content:space-between;font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:760px){
+ .wrap{width:min(100% - 36px,600px)}header{height:64px}nav{display:none}.menu{display:block}
+ .hero{padding:75px 0 55px;grid-template-columns:1fr;gap:22px}h1{font-size:clamp(65px,18vw,110px);margin:28px 0}
+ .hero-right{justify-self:start}.metrics{grid-template-columns:1fr 1fr;margin-bottom:75px}
+ .metric{padding:18px 10px 18px 0}.metric:not(:first-child){padding-left:15px}.metric:nth-child(2){border-right:0}.metric:nth-child(3){padding-left:0;border-top:1px solid var(--line)}
+ .metric:nth-child(4){border-top:1px solid var(--line)}
+ section{padding-bottom:75px}.section-head{margin-bottom:25px}
+ .about-grid,.work-grid,.education-grid,.credentials{grid-template-columns:1fr;gap:18px}
+ .project{min-height:280px;padding:23px}.project.feature{grid-column:auto;display:flex;min-height:300px}
+ .job{grid-template-columns:1fr;gap:10px;padding:22px 0}
+ .contact-inner{grid-template-columns:1fr}.contact-links{text-align:left;margin-top:20px}
+ footer{gap:12px;flex-wrap:wrap}
+}
+@media print{header nav,.pill{display:none}body{background:white}.project,.edu{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="#top">AMAN JHA <span> / PRODUCT</span></a>
+  <nav aria-label="Main navigation"><a href="#about">About</a><a href="#work">Selected work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  <button class="menu" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div>
+    <div class="kicker">AI Product Manager · India</div>
+    <h1>Build<br><em>what</em><br>matters.</h1>
+    <div class="hero-sub">I turn complex operational problems into products people can trust — and build AI products hands-on, from discovery to deployment.</div>
+  </div>
+  <div class="hero-right">
+    <div class="eyebrow">Aman Jha / 2026</div>
+    <p>Product leader with 9+ years across banking, insurance and field operations. MBA (Analytics), University of Liverpool. Six live AI products built.</p>
+    <a class="pill" href="mailto:jhaamanbusiness@gmail.com">Let's talk</a>
+  </div>
+</section>
+
+<div class="metrics" aria-label="Career highlights">
+  <div class="metric"><strong>9+</strong><span>Years in product</span></div>
+  <div class="metric"><strong>6</strong><span>Live AI products</span></div>
+  <div class="metric"><strong>−44pp</strong><span>Ticket backlog · 50% to 6%</span></div>
+  <div class="metric"><strong>~$1M</strong><span>Quarterly leakage addressed</span></div>
+</div>
+
+<section id="about">
+  <div class="section-head"><h2>Point of view</h2><span>01 / ABOUT</span></div>
+  <div class="about-grid">
+    <p class="about-lead">“A capable model is not yet a product. Trust, judgement and measurable outcomes make it one.”</p>
+    <div class="about-copy">
+      <p>I'm a Product Manager with 9+ years of turning messy, data-heavy operational problems into measurable outcomes across banking, insurance and field operations.</p>
+      <p>I also build AI products hands-on. Each product is a chance to make deliberate decisions about hallucinations, model cost, human control and how success is measured.</p>
+      <p>I'm interested in AI Product Manager, Senior Product Manager and Group Product Manager opportunities — especially where complex technology becomes a useful, trusted experience.</p>
+      <div class="tags"><span class="tag">Product strategy</span><span class="tag">Discovery</span><span class="tag">AI / LLM products</span><span class="tag">Agile delivery</span><span class="tag">Data & analytics</span><span class="tag">Banking & insurance</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="section-head"><h2>Built with intent</h2><span>02 / AI PRODUCTS</span></div>
+  <div class="work-grid">
+    <article class="project">
+      <div class="project-top"><span class="project-no">01 — LEARNING</span><span class="project-mark">✳</span></div>
+      <div><h3>AI Product Atlas</h3><p>An AI-literacy curriculum and concept map designed to help product managers understand the tools, concepts and decisions shaping modern AI products.</p></div>
+      <div class="project-foot"><b>Explore the AI landscape</b><span>Curriculum / Map</span></div>
+    </article>
+    <article class="project">
+      <div class="project-top"><span class="project-no">02 — BUILDING</span><span class="project-mark">⌁</span></div>
+      <div><h3>HowItsBuilt</h3><p>A learn-by-sketching experience for understanding how software is built, with an AI critic that gives one gap through three escalating hints.</p></div>
+      <div class="project-foot"><b>Learn by making</b><span>Interactive learning</span></div>
+    </article>
+    <article class="project">
+      <div class="project-top"><span class="project-no">03 — CAREER INTELLIGENCE</span><span class="project-mark">↗</span></div>
+      <div><h3>ProductRole Radar</h3><p>A multi-agent tool that moves from funding signals to evidence-backed product-management applications.</p></div>
+      <div class="project-foot"><b>Signals into action</b><span>Multi-agent AI</span></div>
+    </article>
+    <article class="project">
+      <div class="project-top"><span class="project-no">04 — CAREER TOOLS</span><span class="project-mark">✎</span></div>
+      <div><h3>ResumeFit Studio</h3><p>Tailors a resume to a role while preserving the source document's structure and never inventing experience.</p></div>
+      <div class="project-foot"><b>Relevance, without fiction</b><span>Document AI</span></div>
+    </article>
+    <article class="project">
+      <div class="project-top"><span class="project-no">05 — PRODUCT DISCOVERY</span><span class="project-mark">◎</span></div>
+      <div><h3>Discovery Sprint</h3><p>A product-discovery trainer with structured practice and a cost-capped AI coach that reviews the quality of a product brief.</p></div>
+      <div class="project-foot"><b>Better questions first</b><span>AI coaching</span></div>
+    </article>
+    <article class="project">
+      <div class="project-top"><span class="project-no">06 — COMMUNICATION</span><span class="project-mark">〰</span></div>
+      <div><h3>VoiceSkill Studio</h3><p>Turns spoken answers into a reusable voice profile, helping people write consistently across formats and channels.</p></div>
+      <div class="project-foot"><b>Keep your own voice</b><span>Speech / AI</span></div>
+    </article>
+    <article class="project feature">
+      <div><div class="project-top"><span class="project-no">PORTFOLIO / CASE STUDIES</span><span class="project-mark">↗</span></div><h3>From problem<br>to product.</h3></div>
+      <div><p>Explore the wider portfolio, product thinking and case studies — including the decisions behind the work.</p><div class="project-foot"><b><a href="https://amanjha-product.vercel.app" target="_blank" rel="noopener">Open portfolio ↗</a></b><span>Live portfolio</span></div></div>
+    </article>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-head"><h2>Experience</h2><span>03 / SELECTED CAREER</span></div>
+  <div class="experience-list">
+    <article class="job">
+      <div class="job-meta"><strong>Capgemini</strong>Oct 2024 — Present<br>India</div>
+      <div class="job-body"><h3>Technical Product Manager · Baker Hughes</h3><p>Driving product work across operational and field-service platforms. Delivered AI-assisted geofence discovery that reduced unresolved service tickets from 50% to 6%, and addressed approximately $1M in quarterly financial leakage on a GPS-based service-hours platform.</p></div>
+    </article>
+    <article class="job">
+      <div class="job-meta"><strong>Bits In Glass</strong>Jun 2024 — Sep 2024<br>Consultant · London, UK</div>
+      <div class="job-body"><h3>Consultant</h3><p>Consulting experience in the London area.</p></div>
+    </article>
+    <article class="job">
+      <div class="job-meta"><strong>Accenture</strong>Apr 2022 — Jul 2023<br>1 year 4 months</div>
+      <div class="job-body"><h3>Product Manager · IDFC FIRST Bank</h3><ul><li>Led two business analysts on the bank's transformation, contributing to approximately 20% operational efficiency gain.</li><li>Cut release timelines by approximately 10% through capacity planning, backlog prioritisation and cross-team Scrum coordination.</li></ul></div>
+    </article>
+    <article class="job">
+      <div class="job-meta"><strong>Allianz Technology</strong>Aug 2020 — Apr 2022<br>1 year 9 months</div>
+      <div class="job-body"><h3>Product Manager</h3><ul><li>Cut claims-cheque turnaround by approximately 75% through process automation and SQL validation.</li><li>Improved document accuracy across markets through insurance document workflows and BPMN.</li></ul></div>
+    </article>
+    <article class="job">
+      <div class="job-meta"><strong>VLink Inc</strong>Apr 2019 — May 2020<br>1 year 2 months</div>
+      <div class="job-body"><h3>Product Analyst</h3><ul><li>Built an end-to-end Applicant Tracking System for APAC and North American clients, replacing third-party software and contributing INR 5M in revenue increase.</li><li>Ran fit-gap and impact analysis, workshops, process flows, user stories and test cases.</li></ul></div>
+    </article>
+    <article class="job">
+      <div class="job-meta"><strong>Virtusa</strong>Jul 2015 — Apr 2019<br>3 years 10 months</div>
+      <div class="job-body"><h3>Business Analyst · Citibank & Credit Suisse (now UBS)</h3><ul><li>Achieved a 12% global increase in Commercial Cards distribution and improved grievance-resolution turnaround through a UX redesign across 18 languages.</li><li>Enabled BCBS 239 compliance by automating risk reporting with daily VaR dashboards.</li></ul></div>
+    </article>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-head"><h2>Education & more</h2><span>04 / FOUNDATION</span></div>
+  <div class="education-grid">
+    <article class="edu"><div class="eyebrow">2023 — 2024</div><h3>University of Liverpool</h3><p>Master of Business Administration (MBA), Analytics<br>United Kingdom</p></article>
+    <article class="edu"><div class="eyebrow">2011 — 2015</div><h3>Kalinga Institute of Industrial Technology</h3><p>Bachelor of Technology, Computer Engineering<br>Bhubaneswar, India</p></article>
+  </div>
+  <div class="credentials">
+    <div><h3>Certifications</h3><ul><li>Certified Scrum Master</li><li>Financial Management for Product Leaders</li><li>Business Analysis Foundation Certification — BCS, United Kingdom</li><li>AI Fluency Framework & Foundations</li><li>Python using AI</li></ul></div>
+    <div><h3>Other details</h3><ul><li>Languages: English, French, Hindi</li><li>Publication: “Why Lean Six Sigma Matters for Next-Gen ERP?”</li><li>Top skills: Technical Specs, Project Documentation, SWOT Analysis</li></ul></div>
+  </div>
+</section>
+</main>
+</div>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Have a meaningful problem to solve?</div>
+    <div class="contact-inner">
+      <div><h2>Let's make<br>it matter.</h2><p>Open to conversations about AI Product Management, product leadership and building products that earn user trust.</p></div>
+      <div class="contact-links">
+        <a href="mailto:jhaamanbusiness@gmail.com">jhaamanbusiness@gmail.com</a>
+        <a href="tel:+919810669859">+91 98106 69859</a>
+        <a href="https://www.linkedin.com/in/amanjha26" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://amanjha-product.vercel.app" target="_blank" rel="noopener">Portfolio & case studies ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wrap"><footer><span>© 2026 Aman Jha</span><span>Product thinking. Human outcomes.</span><a href="#top">Back to top ↑</a></footer></div>
+</body>
+</html>
